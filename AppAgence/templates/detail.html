@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <title>Detail</title>
+</head>
+<body class="bg-primary">
+    <div class="container p-4 ps-3 pt-2">
+         <a href="{% url 'annonce_list' %}" class="text-white btn btn-outline-info">Retour à l'accueil</a>
+    </div>
+<div class="container">
+    <div class="card shadow-lg">
+        {% if annonce.image %}
+            <img src="{{ annonce.image.url }}" class="card-img-top" style="max-height:400px; object-fit:cover;">
+        {% endif %}
+        <div class="card-body">
+            <h3 class="card-title">{{ annonce.titre }}</h3>
+            <h4 class="text-success">{{ annonce.prix }} F</h4>
+            <p class="text-muted">📌 {{ annonce.ville }}</p>
+            <p><span class="badge bg-info">{{ annonce.categorie.nom }}</span></p>
+            <p>{{ annonce.description }}</p>
+        </div>
+        <div class="card-footer text-muted">
+            Publié par <b>{{ annonce.auteur.username }}</b> le {{ annonce.date_pub|date:"d/m/Y H:i" }}
+        </div>
+    </div>
+</div>
+<script href="{% static 'js/bootstrap.min.js' %}"></script>
+</body>
+</html>

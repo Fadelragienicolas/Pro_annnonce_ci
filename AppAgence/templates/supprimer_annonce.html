@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body class="bg-primary">
+    <div class="container p-5 ps-0">
+         <a href="{% url 'dashboard' %}" class="text-white btn btn btn-outline-info">Retour au tableau de bord</a>
+    </div>
+     <div class="container p-5 shadow rounded-4 bg-white mb-4">
+        <div class="row">
+            <div class="col-md-12">
+
+            <div class="container mt-4">
+            <h2>Supprimer l'annonce</h2>
+            <p>Êtes-vous sûr de vouloir supprimer l'annonce <strong>{{ annonce.titre }}</strong> ?</p>
+            <form method="POST">
+                {% csrf_token %}
+                <a href="{% url 'dashboard' %}" class="btn btn-danger">Oui, supprimer</a>
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary">Annuler</a>
+            </form>
+            </div>
+            </div>
+        </div>
+    </div>
+    <script href="{% static 'js/bootstrap.min.js' %}"></script>
+</body>
+</html>

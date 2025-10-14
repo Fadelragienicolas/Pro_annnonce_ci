@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body class="bg-primary">
+    <div class="container p-5 ps-0">
+         <a href="{% url 'annonce_list' %}" class="text-white btn btn btn-outline-info">Retour à l'accueil</a>
+    </div>
+     <div class="container p-5 shadow rounded-4 bg-white">
+        <div class="row">
+            <div class="col-md-6">
+                        {% for message in messages  %}
+                            <p class="text-center alert alert-danger">{{ message }}</p>
+                        {% endfor %}
+                    <form action="{% url 'inscription' %}" method="post" class="form-control rounded-4">                            
+                        {% csrf_token %}
+                        <h1 class="text-center my-4 fw-bold">Inscrivez vous</h1>
+                        <div class="row"><div class="col-md-1"><i class="m-3 bi bi-person"></i></div><div class="col-md-11"><input type="text" placeholder="Votre nom utilisateur" class="form-control mb-3" name="nom_utilisateur" required></div></div>
+                        <div class="row"><div class="col-md-1"><i class="m-3 bi bi-envelop"></i></div> <div class="col-md-11"><input type="text" placeholder="Votre Email" class="form-control mb-3" name="email" required></div></div>
+                        <div class="row"><div class="col-md-1"><i class="m-3 bi bi-lock-fill"></i></div><div class="col-md-11"><input type="password" placeholder="Mot de passe" class="form-control mb-3" name="pwd" required></div></div>
+                        <div class="row"><div class="col-md-1"><i class="m-3 bi bi-lock-fill"></i></div><div class="col-md-11"><input type="password" placeholder="Confirmer le mot de passe" class="form-control mb-2" name="cpwd" required></div></div>
+                        <div class="row"><div class="col-md-1"></div> <div class="col-md-11 d-flex"><input type="checkbox" class="ms-0 me-2 mt-2" name="check" value="oui" id="check" required><label for="check">J'accepte <b>les termes et conditions</b></label></div></div>
+                        <input type="submit" class="btn btn-primary mt-4 w-100" value="S'inscrire">
+                        <a href="{% url 'connexion' %}"><input class="btn btn-outline-primary mt-2 w-100" value="Se connecter"></a>
+                    </form>
+            </div>
+            <div class="col-md-6" style="background: url();"></div>
+        </div>
+    </div>
+    <script href="{% static 'js/bootstrap.min.js' %}"></script>
+</body>
+</html>
